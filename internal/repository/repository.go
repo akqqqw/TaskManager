@@ -17,7 +17,7 @@ func NewTaskRepository() *TaskRepository {
 	}
 }
 
-func (t *TaskRepository) Create(title string) error {
+func (t *TaskRepository) Create(title string) (models.Task, error) {
 
 	task := models.Task{
 		ID:        t.nextId,
@@ -28,7 +28,7 @@ func (t *TaskRepository) Create(title string) error {
 	t.tasks[t.nextId] = task
 	t.nextId++
 
-	return nil
+	return task, nil
 }
 
 func (t *TaskRepository) GetTasks() []models.Task {
